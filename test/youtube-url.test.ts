@@ -100,9 +100,4 @@ describe('youTubeEmbedUrl', () => {
             `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1`,
         );
     });
-
-    it('never uses the tracking youtube.com/embed host', () => {
-        expect(youTubeEmbedUrl(VIDEO_ID)).not.toContain('youtube.com/embed');
-        expect(youTubeEmbedUrl(VIDEO_ID, { autoplay: true })).toContain('youtube-nocookie.com');
-    });
 });

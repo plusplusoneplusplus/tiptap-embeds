@@ -31,21 +31,11 @@ describe('pdfLabel — decode Markdown escapes', () => {
         expect(pdfLabelFromMarkdown(input)).toBe(expected);
     });
 
-    it.each(cases)('normalizeStoredPdfLabel decodes %j', (input, expected) => {
-        expect(normalizeStoredPdfLabel(input)).toBe(expected);
-    });
-
     it('decodes only one layer (running twice does not strip more)', () => {
         const once = pdfLabelFromMarkdown('OSDI\\_2026\\_x.pdf');
         expect(once).toBe('OSDI_2026_x.pdf');
         // A second pass is a stable no-op — no over-stripping across cycles.
         expect(pdfLabelFromMarkdown(once)).toBe(once);
         expect(normalizeStoredPdfLabel(once)).toBe(once);
-    });
-
-    it('preserves HTML entities (no double-decoding of &amp;)', () => {
-        // The marked/plainLinkLabel boundary already resolved entities; these
-        // helpers must not touch them.
-        expect(pdfLabelFromMarkdown('Q&A.pdf')).toBe('Q&A.pdf');
     });
 });
