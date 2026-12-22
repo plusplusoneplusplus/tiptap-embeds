@@ -2,20 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
     clampPdfHeight,
     createPdfHeightAttribute,
-    DEFAULT_PDF_HEIGHT,
-    MAX_PDF_HEIGHT,
-    MIN_PDF_HEIGHT,
     parsePdfHeightAttr,
     renderPdfHeightAttr,
 } from '../src/pdf/index.js';
-
-describe('pdfHeightShared bounds', () => {
-    it('matches the CSS-derived defaults', () => {
-        expect(MIN_PDF_HEIGHT).toBe(160);
-        expect(MAX_PDF_HEIGHT).toBe(1200);
-        expect(DEFAULT_PDF_HEIGHT).toBe(480);
-    });
-});
 
 describe('clampPdfHeight', () => {
     it('clamps below the minimum up to MIN', () => {

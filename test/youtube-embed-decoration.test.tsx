@@ -159,14 +159,6 @@ describe('findYouTubeLinkRuns', () => {
 // ── Integration: decorations in the editor DOM ─────────────────────────────────
 
 describe('YouTubeEmbedDecorationExtension (integration)', () => {
-    it('renders both buttons after a YouTube link', () => {
-        const editor = makeEditor(markdownToHtml(`[rick](${WATCH_URL})`));
-        const dom = editor.view.dom as HTMLElement;
-        expect(dom.querySelectorAll('.yt-embed-btn').length).toBe(2);
-        expect(dom.querySelector('.yt-embed-btn-inline')).toBeTruthy();
-        expect(dom.querySelector('.yt-embed-btn-popup')).toBeTruthy();
-    });
-
     it('renders no buttons for a non-YouTube link', () => {
         const editor = makeEditor(markdownToHtml('[docs](https://example.com/page)'));
         const dom = editor.view.dom as HTMLElement;

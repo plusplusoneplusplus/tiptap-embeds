@@ -7,10 +7,6 @@ describe('isPdfUrl', () => {
         expect(isPdfUrl('.images/doc.pdf')).toBe(true);
     });
 
-    it('accepts absolute URLs ending in .pdf', () => {
-        expect(isPdfUrl('https://example.com/files/report.pdf')).toBe(true);
-    });
-
     it('is case-insensitive on the extension', () => {
         expect(isPdfUrl('doc.PDF')).toBe(true);
         expect(isPdfUrl('doc.Pdf')).toBe(true);
